@@ -136,6 +136,8 @@ button{
     width: 150px;
 }
 
+/* quote section */
+
 .quote-section{
     background-color: #E5E7EB;
     display: flex;
@@ -159,3 +161,47 @@ button{
     justify-content: flex-end;
     font-weight: bold;
 }
+
+/* final section */
+
+.final-section{
+    padding-left: 500px;
+    padding-right: 500px;
+    padding-bottom: 50px;
+    padding-top: 50px;
+}
+
+.container{
+    display: flex;
+    justify-content: space-between;
+    background-color: #3882F6;
+    color: white;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-right: 100px;
+    padding-left: 100px;
+}
+
+.hero{
+    font-weight: 900;
+    font-size: 20px;
+}
+
+.sub-hero{
+    font-size: 14px;
+}
+
+.right-btn{
+    border-radius: 5px;
+    border-color: white;
+    font-weight: bold;
+}
+
+.footer{
+    background-color: #1F2937;
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    color:#E5E7EB;
+}
+
