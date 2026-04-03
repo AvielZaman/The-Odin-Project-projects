@@ -135,3 +135,27 @@ button{
 .info-subtext{
     width: 150px;
 }
+
+.quote-section{
+    background-color: #E5E7EB;
+    display: flex;
+    flex-direction: column;
+    padding-left: 700px;
+    padding-right: 700px;
+    padding-bottom: 70px;
+    padding-top: 50px;
+    
+}
+
+.quote-text{
+    font-size: 24px;
+    color:#1F2937;
+    font-weight: 300;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.quote-end{
+    display: flex;
+    justify-content: flex-end;
+    font-weight: bold;
+}
