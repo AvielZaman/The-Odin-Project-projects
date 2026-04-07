@@ -15,8 +15,6 @@ function getHumanChoice(){
     return choice.toLowerCase();
 }
 
-let humanScore = computerScore = 0;
-
 function playRound(humanChoice, computerChoice) {
     console.log("computer chose " + computerChoice);
     if(humanChoice === computerChoice)
@@ -25,15 +23,25 @@ function playRound(humanChoice, computerChoice) {
        (humanChoice === "rock" && computerChoice == "scissors") ||
        (humanChoice === "scissors" && computerChoice === "paper" )) {
             console.log(`You won! ${humanChoice} beats ${computerChoice}`);
-            humanScore*=1;
+            humanScore+=1;
        }
     else {
          console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
-         computerChoice*=1;
+         computerScore+=1;
     }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+function playGame(){
+    const NUM_GAMES = 5;
+    let humanSelection;
+    let computerSelection;
 
-playRound(humanSelection, computerSelection);
+    for(i=0; i< NUM_GAMES; i++){
+        humanSelection = getHumanChoice();
+        computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+}
+
+let humanScore = 0,computerScore = 0;
+playGame();
