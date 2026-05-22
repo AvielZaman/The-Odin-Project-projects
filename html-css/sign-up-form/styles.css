@@ -13,6 +13,7 @@
 body{
     display: flex;
     height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .img-section{
@@ -31,7 +32,7 @@ body{
     justify-content: center;
     align-items: center;
     position: absolute;
-    top: 10rem;
+    top: 13rem;
     width: 100%;
     background: rgba(0,0,0,0.6);
     color: white;
@@ -42,5 +43,24 @@ body{
 .logo-image{
     height: 120px;
     width: 90px;
-    padding-top: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.form-section{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(234, 235, 236);
+}
+
+.heading{
+    font-weight: bold;
+    font-size: 24px;
+    height: 328px;
+    padding-left: 40px;
+    padding-top: 120px;
+}
+
+.form{
+    background-color: white;
 }
