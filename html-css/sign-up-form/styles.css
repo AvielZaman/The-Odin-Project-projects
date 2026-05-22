@@ -1,0 +1,46 @@
+@font-face{
+    font-family: my-font;
+    src: url(fonts/Norsebold.otf);
+    font-weight: bold;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    height: 100vh;
+}
+
+.img-section{
+    width: 40%;
+    position: relative;
+}
+
+.background-image{
+    position:absolute;
+    width: 100%;
+    z-index: -1;
+}
+
+.logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 10rem;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-family: my-font;
+    font-size: 70px;
+}
+
+.logo-image{
+    height: 120px;
+    width: 90px;
+    padding-top: 5px;
+}
