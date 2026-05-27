@@ -1,0 +1,64 @@
+:root{
+    --color-btn-sidebar: rgb(6, 191, 247);
+    --color-hovering: rgb(62, 62, 170);
+}
+
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+}
+
+.header{
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-column: 2/4;
+}
+
+.input{
+    background-color: rgb(138, 138, 138);
+    color: white;
+    grid-column: 1/2;
+}
+
+.top-corner ul{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-column: 2/3;
+}
+
+.top-corner li,
+.action-btns li{
+    list-style-type: none;
+}
+
+.action-btns ul{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+button{
+    border-radius: 5cm;
+    background-color: var(--color-btn-sidebar);
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: var(--color-hovering);
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2); 
+}
