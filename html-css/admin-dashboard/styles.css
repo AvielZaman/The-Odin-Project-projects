@@ -1,6 +1,7 @@
 :root{
     --color-btn-sidebar: rgb(6, 191, 247);
     --color-hovering: rgb(62, 62, 170);
+    --bg-search-content: rgb(228, 228, 228);
 }
 
 *{
@@ -16,6 +17,7 @@ body{
 .container{
     display: grid;
     grid-template-columns: 1fr 4fr 1fr;
+    min-height: 100vh;
 }
 
 .header{
@@ -25,10 +27,22 @@ body{
     grid-column: 2/4;
 }
 
-.input{
-    background-color: rgb(138, 138, 138);
-    color: white;
-    grid-column: 1/2;
+.searchbar{
+    margin-left: 55px;
+    margin-top: 20px;
+}
+
+.avatar-details img{
+    height: 30px;
+}
+
+input{
+    background-color: var(--bg-search-content);
+    width: 600px;
+    padding: 10px;
+    height: 15px;
+    font-size: 16px;
+    border-radius: 3cm;
 }
 
 .top-corner ul{
@@ -42,6 +56,11 @@ body{
 .nav li,
 .settings li{
     list-style-type: none;
+}
+
+.top-corner ul li:nth-child(1) img,
+.searchbar img{
+    height: 25px;
 }
 
 .action-btns ul{
@@ -67,11 +86,12 @@ button:hover{
 
 .sidebar{
     display: grid;
-    grid-column: 1/2;
+    grid-row: 1/4;
     background-color: var(--color-btn-sidebar);
 }
 
 .logo{
+    padding: 10px;
     margin-bottom: 20px;
     color:white;
     font-size: 30px;
@@ -79,10 +99,16 @@ button:hover{
     margin-left: 15px;
 }
 
+.logo img{
+    height: 50px;
+    filter: brightness(0) invert(1);
+}
+
 .nav,
 .settings{
     display: grid;
     margin-bottom: 30px;
+    margin-left: 15px;
 }
 
 a{
@@ -90,4 +116,36 @@ a{
     color: white;
     font-size: 24px;
     margin-left: 15px;
+}
+
+.nav img,
+.settings img{
+    height:30px;
+    filter: brightness(0) invert(1);
+}
+
+.main-content{
+    display: grid;
+    grid-row: 2/4;
+    background-color: var(--bg-search-content);
+}
+
+.cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.card-logos img,
+.header img{
+    height: 20px;
+}
+
+.trending-card{
+    display: grid;
+    grid-row: 3/4;
+}
+
+.details img,
+.top-corner ul li:nth-child(2) img {
+    height: 40px;
 }
