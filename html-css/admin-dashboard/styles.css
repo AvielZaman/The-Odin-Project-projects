@@ -28,33 +28,43 @@ body{
 .header{
     display: grid;
     grid-template-columns: 4fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 0.5fr 1fr;
     grid-column: 2/4;
     background-color: white;
+    align-items: center; 
 }
 
 .searchbar{
-    margin-left: 55px;
-    margin-top: 20px;
-}
-
-.avatar-details img{
-    height: 30px;
+    margin-left: 30px;
 }
 
 input{
     background-color: var(--bg-search-content);
     width: 600px;
     padding: 10px;
-    height: 15px;
+    height: auto;
     font-size: 16px;
     border-radius: 3cm;
 }
 
+.searchbar img,
+.searchbar input {
+    vertical-align: middle;
+}
+
+.top-corner{
+    display: grid;
+    text-align: center;
+    align-items: center;
+    margin-right: 80px;
+}
+
 .top-corner ul{
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-column: 2/3;
+    grid-template-columns: 2fr 2fr 3fr;
+    grid-column: 2 / 3;
+    align-items: center;
+    gap: 15px;
 }
 
 .top-corner li,
@@ -69,9 +79,40 @@ input{
     height: 25px;
 }
 
+.profile-details{
+    display: grid;
+    grid-template-columns: 0.5fr 6fr;
+    align-items: center;
+}
+
+.profile-details img{
+    justify-self: center;
+    align-self: center;
+    height: 70px;
+    margin-left: 30px;
+}
+
+.profile-details,
+.action-btns{
+    align-self: center;
+}
+
+.avatar-details{
+    margin-left: 10px;
+    align-items: center;
+}
+
+.action-btns{
+    display: grid;
+    text-align: center;
+    align-items: center;
+    margin-right: 50px;
+}
+
 .action-btns ul{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
 }
 
 button{
@@ -82,6 +123,7 @@ button{
     padding: 10px;
     transition: background-color 0.3s ease, transform 0.2s ease;
     cursor: pointer;
+    width: 100px;
 }
 
 button:hover{
@@ -200,8 +242,7 @@ a{
     padding: 10px 15px;
 }
 
-.card-logos img,
-.header img{
+.card-logos img{
     height: 20px;
 }
 
