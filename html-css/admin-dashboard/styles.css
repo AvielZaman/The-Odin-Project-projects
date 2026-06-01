@@ -198,6 +198,7 @@ a{
     display: grid;
     grid-template-rows: 0.2fr 5fr;
     grid-row: 2/4;
+    grid-column: 2/3;
     background-color: var(--bg-search-content);
 }
 
@@ -208,9 +209,10 @@ a{
 
 .cards{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 18px;
-    padding: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 30px;
+    padding: 0 20px 50px 20px;
 }
 
 .card{
@@ -269,11 +271,14 @@ a{
 .announce-trends,
 .trending-card{
     background-color: var(--bg-search-content);
+    padding: 0 10px;
 }
 
 .announce-trends{
     display: grid;
     text-align: center;
+    grid-column: 3/4;
+    grid-row: 2/3;
 }
 
 .announce-trends h1,
@@ -284,7 +289,7 @@ a{
 }
 
 .announce-card,
-.trending-card{
+.trending-inner{
     display: grid;
     background-color: white;
     border-radius: 0.2cm;
@@ -303,10 +308,17 @@ a{
 
 .trending-card{
     display: grid;
+    grid-column: 3/4;
     grid-row: 3/4;
     gap: 10px;
-    padding-top: 20px;
-    margin-top: 20px; 
+    padding: 0 10px 20px 10px;
+    align-content: start;
+}
+
+.trending-inner{
+    display: grid;
+    gap: 15px;
+    padding: 15px 20px;
 }
 
 .trend img,
