@@ -1,3 +1,9 @@
+const form = document.querySelector(".add-book-form");
+const title = document.querySelector("#title");
+const author = document.querySelector("#author");
+const pages = document.querySelector("#pages");
+const isRead = document.querySelector("#read");
+
 const myLibrary = [];
 
 function Book(title,author,pages, isRead){
@@ -17,3 +23,16 @@ function addBookToLibrary(title,author,pages, isRead){
     myLibrary.push(newBook);
 };
 
+function createCard(){
+    
+};
+
+
+
+
+// add to library when submit is clicked
+form.addEventListener("click", () =>{
+    addBookToLibrary(title.value, author.value, pages.value, isRead.checked);
+    createCard();
+    form.reset();
+});
