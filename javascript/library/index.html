@@ -19,8 +19,39 @@
         <div class="add-book-layout">
             <h1> ADD BOOK </h1>
             <p> Books that you add will be shown below. </p>
-            <button class="add-book-section-btn"> Add Book </button>
+            <button class="add-book-section-btn" 
+                    command="show-modal" 
+                    commandfor="add-book-dialog">
+                    Add Book </button>
+            
         </div>
+
+        <dialog id="add-book-dialog">
+            <form class="add-book-form" action="">
+                <button class="add-book-form-close"
+                        commandfor="add-book-dialog"
+                        command="close"
+                        type="button"> &times;</button>
+                <fieldset>
+                    <legend> Book Details </legend>
+                    <hr>
+                    <div class="input-group">
+                        <label for="book-title"> Book Title*</label>
+                        <input type="text" id="book-title" name="book-title" required spellcheck="true">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="author"> Author*</label>
+                        <input type="text" id="author" name="author" required spellcheck="true">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="pages"> Number of Pages*</label>
+                        <input type="tel" id="pages" name="pages" required>
+                    </div>
+                </fieldset>
+            </form>
+        </dialog>
     </div>
 
     <div class="books-section">
