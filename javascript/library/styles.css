@@ -1,16 +1,16 @@
-*{
+* {
     padding: 0;
     margin: 0;
 }
 
-:root{
+:root {
     --btn_bgn-color: rgb(155, 122, 79);
     --add_book_layout-color: rgba(151, 151, 151, 0.788);
     --border-radius: 10px;
-    --color-hovering:  rgb(129, 103, 68);
+    --color-hovering: rgb(129, 103, 68);
 }
 
-body{
+body {
     height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
     display: grid;
@@ -19,7 +19,7 @@ body{
 
 /* header section */
 
-.header{
+.header {
     background-color: var(--btn_bgn-color);
     text-align: start;
     font-size: 30px;
@@ -27,7 +27,7 @@ body{
 }
 
 a,
-li{
+li {
     list-style-type: none;
     text-decoration: none;
     color: white;
@@ -36,7 +36,7 @@ li{
 
 /* add-book section */
 
-.add-book-section{
+.add-book-section {
     display: flex;
     justify-content: center;
     background-image: url(static/library.jpeg);
@@ -45,7 +45,7 @@ li{
 }
 
 .add-book-layout,
-.book-card{
+.book-card {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -57,16 +57,16 @@ li{
     border-radius: var(--border-radius);
 }
 
-.add-book-layout h1{
+.add-book-layout h1 {
     font-weight: bolder;
 }
 
-.add-book-layout p{
+.add-book-layout p {
     font-size: 18px;
     font-weight: bold;
 }
 
-.add-book-section-btn{
+.add-book-section-btn {
     border-radius: var(--border-radius);
     background-color: var(--add_book_layout-color);
     font-size: 24px;
@@ -77,19 +77,19 @@ li{
     color: white;
 }
 
-button:hover{
+button:hover {
     background-color: var(--color-hovering);
     transform: translateY(-3px);
-    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2); 
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
 }
 
 /* books section */
 
-.books-section{
+.books-section {
     background-color: rgb(192, 177, 173);
 }
 
-.empty-books-mode{
+.empty-books-mode {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -99,10 +99,10 @@ button:hover{
 
 /* after adding the books with JS, a new grid will appear instead of the empty-books-mode */
 
-.books-grid{
+.books-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    grid-template-rows: repeat(2,1fr);
+    grid-template-rows: repeat(2, 1fr);
     gap: 30px;
     padding: 40px;
 }
