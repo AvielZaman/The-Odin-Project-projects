@@ -1,0 +1,111 @@
+:root {
+    --cell_bg: rgba(247, 247, 247, 0.904);
+    --x_color: red;
+    --o_color: rgb(13, 191, 214);
+    --btn-border: 15px;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* scoreboard section */
+
+.scoreboard {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 20px;
+    border-radius: var(--btn-border);
+    background: linear-gradient(rgb(50, 250, 250), rgb(224, 29, 29));
+}
+
+.scoreboard>h1 {
+    font-size: 24px;
+    font-weight: bolder;
+    text-align: center;
+}
+
+.players-scores-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+    border-radius: var(--btn-border);
+}
+
+.players-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.input-group input[type="text"] {
+    padding: 10px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: var(--btn_bgn-color);
+    box-shadow: 0 0 0 3px rgba(155, 122, 79, 0.18);
+}
+
+.score {
+    display: flex;
+    gap: 40px;
+    background-color: rgb(189, 187, 117);
+    padding: 20px;
+}
+
+.player-score {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+}
+
+.player-score p {
+    font-size: 30px;
+}
+
+#start-restart-btn {
+    cursor: pointer;
+    border-radius: var(--btn-border);
+    background-color: aquamarine;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: 24px;
+    padding: 10px 20px;
+    height: fit-content;
+    align-self: center;
+}
+
+#start-restart-btn:hover {
+    background-color: rgb(90, 180, 150);
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+}
