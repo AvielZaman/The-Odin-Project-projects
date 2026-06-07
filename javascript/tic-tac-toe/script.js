@@ -12,13 +12,14 @@ const gameBoard = (() => {
 
     const getBoard = () => board;
 
-    const playTurn = (row, column, player) => {
-        board[row][column].addToken(player.token);
-    }
+    // 'player' here is already the token string, so use it directly
+    const playTurn = (row, column, token) => {
+        board[row][column].addToken(token);
+    };
 
     const printBoard = () => {
         board.map((row) => row.map((cell) => cell.getValue()));
-    }
+    };
 
     const resetBoard = () => {
         for (let i = 0; i < ROWS; i++) {
@@ -26,9 +27,9 @@ const gameBoard = (() => {
                 board[i][j].addToken("");
             }
         }
-    }
+    };
 
-    return { getBoard, playTurn, printBoard, resetBoard };
+    return { getBoard, playTurn, printBoard, resetBoard, ROWS, COLS };
 })();
 
 function Cell() {
@@ -36,84 +37,120 @@ function Cell() {
 
     const addToken = (token) => {
         value = token;
-    }
+    };
 
     const getValue = () => value;
 
     return { addToken, getValue };
 }
 
-function GameController(player1 = "Player1", player2 = "Player2") {
+const gameController = ((player1 = "Player1", player2 = "Player2") => {
     const players = [
-        {
-            name: player1,
-            token: "X"
-        },
-
-        {
-            name: player2,
-            token: "O"
-        }
+        { name: player1, token: "X" },
+        { name: player2, token: "O" }
     ];
 
     const getPlayers = () => players;
 
-    let activeplayer = players[0];
-    const getActivePlayer = () => activeplayer;
+    let activePlayer = players[0];
+    const getActivePlayer = () => activePlayer;
 
     const switchActivePlayer = () => {
-        activeplayer = activeplayer === players[0] ? players[1] : players[0];
-    }
+        activePlayer = activePlayer === players[0] ? players[1] : players[0];
+    };
 
-    const printRound = () => {
-        gameBoard.printBoard();
+    const checkWin = () => {
+        const winConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
+            [0, 4, 8], [2, 4, 6]              // diagonals
+        ];
+
+        const board = gameBoard.getBoard();
+
+        for (let condition of winConditions) {
+            const [a, b, c] = condition;
+            const valA = board[Math.floor(a / 3)][a % 3].getValue();
+            const valB = board[Math.floor(b / 3)][b % 3].getValue();
+            const valC = board[Math.floor(c / 3)][c % 3].getValue();
+            if (valA && valA === valB && valA === valC) return "win";
+        }
+
+        // Check for draw: all cells filled and no winner
+        const allFilled = board.every(row => row.every(cell => cell.getValue() !== ''));
+        if (allFilled) return "draw";
+
+        return null; // game still going
     };
 
     const playRound = (row, column) => {
         gameBoard.playTurn(row, column, getActivePlayer().token);
 
         const gameState = checkWin();
-        if (gameState === 'draw') {
-            alert("draw");
+        if (gameState === 'draw' || gameState === 'win') {
             return;
         }
-        else if (gameState === 'win') {
-            alert(`${getActivePlayer()} won`);
-            return;
-        }
+        // only switch player after placing a token, not at init time
+        switchActivePlayer();
     };
-
-    switchActivePlayer();
-    printRound();
-
-    const checkWin = () => {
-        const winConditions = [
-            [0, 1, 2],
-            [3, 4, 5],
-            [6, 7, 8],
-            [0, 3, 6],
-            [1, 4, 7],
-            [2, 5, 8],
-            [0, 4, 8],
-            [2, 4, 6]
-        ];
-
-        for (let condition in winConditions) {
-            const [a, b, c] = condition;
-            if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c])
-                return "win";
-        }
-
-        return "draw";
-    }
 
     const resetGame = () => {
         gameBoard.resetBoard();
-        activeplayer = players[0];
+        activePlayer = players[0];
+    };
+
+    return { getPlayers, getActivePlayer, switchActivePlayer, playRound, checkWin, resetGame };
+})();
+
+
+const displayController = (() => {
+    const boardEl = document.querySelector(".board");
+
+    for (let i = 0; i < gameBoard.ROWS; i++) {
+        for (let j = 0; j < gameBoard.COLS; j++) {
+            const cell = document.createElement("div");
+            cell.classList.add("cell");
+            cell.setAttribute("data-col", j);
+            cell.setAttribute("data-row", i);
+            cell.addEventListener("click", clickHandler);
+            boardEl.appendChild(cell);
+        }
     }
 
-    printRound();
+    function clickHandler(e) {
+        const clickedCellRow = parseInt(e.target.dataset.row);
+        const clickedCellCol = parseInt(e.target.dataset.col);
 
-    return { getPlayers, getActivePlayer, switchActivePlayer, printRound, playRound, checkWin, resetGame }
+        const gameState = gameController.checkWin();
+        const cellAlreadyTaken = gameBoard.getBoard()[clickedCellRow][clickedCellCol].getValue() !== '';
 
-}
+        if (gameState !== null || cellAlreadyTaken) return;
+
+        gameController.playRound(clickedCellRow, clickedCellCol);
+        updateScreen();
+    }
+
+    const updateScreen = () => {
+        const board = gameBoard.getBoard();
+        const gameState = gameController.checkWin();
+
+        const gameCells = document.querySelectorAll(".cell");
+        for (let i = 0; i < gameBoard.ROWS * gameBoard.COLS; i++) {
+            gameCells[i].textContent = board[Math.floor(i / 3)][i % 3].getValue();
+        }
+
+        if (gameState === 'draw') {
+            alert("It's a draw!");
+        } else if (gameState === 'win') {
+            alert(`${gameController.getActivePlayer().name} wins!`);
+        }
+    };
+
+    const resetBtn = document.querySelector("#start-restart-btn");
+    resetBtn.addEventListener("click", () => {
+        gameController.resetGame();
+        updateScreen();
+    });
+
+    updateScreen();
+})();
