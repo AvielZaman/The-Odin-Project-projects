@@ -1,11 +1,11 @@
-:root{
-    --p-color: rgb(192, 192, 192);
+:root {
+    --p-color: rgb(163, 150, 150);
     --header-bgn: rgb(241, 238, 238);
     --content_footer_bgn: rgb(235, 228, 228);
     --color-hovering: rgb(209, 170, 120);
 }
 
-*{
+* {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
@@ -15,7 +15,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; 
+    justify-content: flex-start;
     gap: 60px;
     min-height: 100vh;
     background-color: var(--content_footer_bgn);
@@ -23,7 +23,7 @@ body {
 
 /* header section */
 
-header{
+header {
     background-color: var(--header-bgn);
     display: flex;
     justify-content: space-between;
@@ -31,7 +31,7 @@ header{
     align-items: center;
 }
 
-header h1{
+header h1 {
     font-weight: 100;
 }
 
@@ -41,7 +41,7 @@ header nav {
     gap: 30px;
 }
 
-button{
+button {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -55,16 +55,16 @@ header nav button {
 /* add class clicked-state in JS
    button.classList.toggle('clicked');
 */
-header nav button.clicked-state{
+header nav button.clicked-state {
     transition: background-color 0.3s ease;
 }
 
-button:hover{
+button:hover {
     background-color: var(--color-hovering);
     box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
 }
 
-#reserve{
+#reserve {
     padding: 5px;
     font-size: 20px;
     border-radius: 4px;
@@ -72,34 +72,109 @@ button:hover{
 
 /* content section */
 
-.top-content{
+#content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+/* home page CSS */
+
+.top-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
 }
 
-.top-content h3{
+.top-content h3 {
     font-size: 12px;
     font-weight: bolder;
     color: rgb(216, 155, 95);
 }
 
-.top-content h1{
+.top-content h1 {
     font-weight: 100;
 }
 
-.top-content p{
+.top-content p {
     text-align: center;
     line-height: 1.6;
     color: var(--p-color);
     font-weight: 600;
 }
 
+#content-img {
+    background-image: url('./static/home-main.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 300px;
+    width: 35%;
+}
 
+.bottom-content {
+    text-align: center;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.bottom-content p {
+    color: var(--p-color);
+    font-weight: 600;
+}
+
+.specialties {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: space-between; 
+    padding: 0 60px;              
+    gap: 40px;      
+}
+
+.special {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.special-img {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.img1 {
+    background-image: url('./static/pizza.jpeg');
+}
+
+.img2 {
+    background-image: url('./static/tagliatelle.jpeg');
+}
+
+.img3 {
+    background-image: url('./static/tiramisu.jpeg');
+}
+
+/* end of home page CSS */
+
+
+/* menu page CSS */
+
+
+/* end of menu page CSS */
 
 /* footer section */
 
-footer{
-    margin-top: auto; 
+footer {
+    margin-top: auto;
+    border-top: 1px solid rgb(148, 147, 147);
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--p-color);
 }
