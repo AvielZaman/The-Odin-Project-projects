@@ -1,2 +1,2 @@
 # ODP-RestaurnatPage
-Used Webpack
+Used Webpack and DOM manipulation

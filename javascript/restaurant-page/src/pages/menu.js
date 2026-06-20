@@ -11,75 +11,75 @@ function createMenu() {
     const headers_h1 = document.createElement('h1');
     headers_h1.textContent = "A Taste of Naples";
 
-    headers.append(headers_h3,headers_h1);
+    headers.append(headers_h3, headers_h1);
 
     // ----- menu section -----
     const menuSection = document.createElement('div');
     menuSection.classList.add('menu-section');
 
-    const categories = ["Antipasti", "Pasta" ,"Secondi", "Dolci"];
+    const categories = ["Antipasti", "Pasta", "Secondi", "Dolci"];
 
     // items must be ordered by category!
     const itemsData = [
         {
             name: "Bruschetta al pomodoro",
             desc: "Grilled bread, vine tomatoes, basil, garlic",
-            price: 9,    
+            price: 9,
         },
         {
             name: "Burrata e prosciutto",
             desc: "Burrata, san daniele prosciutto, fig",
-            price: 14,    
+            price: 14,
         },
         {
             name: "Carpaccio di manzo",
             desc: "Thin-sliced beed, arugula, parmesan",
-            price: 13,    
+            price: 13,
         },
         {
             name: "Tagliatelle al tartufo",
             desc: "Fresh egg pasta, black truffle, parmesan",
-            price: 22,    
+            price: 22,
         },
         {
             name: "Spaghetti alle vongole",
             desc: "Clams, garlic, white wine, chilli",
-            price: 19,    
+            price: 19,
         },
         {
             name: "Ravioli di zucca",
             desc: "Pumpkin ravioli, sage butter, parmesan",
-            price: 18,    
+            price: 18,
         },
         {
             name: "Saltimbocca alla romana",
             desc: "Veal, prosciutto, sage, marsala",
-            price: 26,    
+            price: 26,
         },
         {
             name: "Branzino al forno",
             desc: "Roasted sea bass, lemnon, capers",
-            price: 24,    
+            price: 24,
         },
         {
             name: "Pollo alla cacciatora",
             desc: "Braised chicken, tomato, olives, herbs",
-            price: 21,    
+            price: 21,
         },
         {
             name: "Tiramisu",
             desc: "Mascarpone, espresso, cocoa",
-            price: 9,    
+            price: 9,
         },
         {
             name: "Panna cotta",
             desc: "Vanilla cream, berry compote",
-            price: 8,    
+            price: 8,
         },
         {
             name: "Cannoli sicilianni",
             desc: "Ricotta, candied orange, pistachio",
-            price: 8,    
+            price: 8,
         },
     ];
 
@@ -98,7 +98,7 @@ function createMenu() {
         // grab this category's 3 items from the flat array
         const categoryItems = itemsData.slice(index * 3, index * 3 + 3);
 
-        categoryItems.forEach(({name,desc,price}) => {
+        categoryItems.forEach(({ name, desc, price }) => {
             const itemDiv = document.createElement('div');
             itemDiv.classList.add('item');
 
@@ -111,7 +111,7 @@ function createMenu() {
             const itemP = document.createElement('p');
             itemP.textContent = desc;
 
-            itemDesc.append(itemH3,itemP);
+            itemDesc.append(itemH3, itemP);
 
             const itemPrice = document.createElement('div');
             itemPrice.classList.add('price');
@@ -124,10 +124,10 @@ function createMenu() {
         categoryDiv.append(header, hr, itemsDiv);
         menuSection.appendChild(categoryDiv);
     });
-    
+
 
     menuDiv.append(headers, menuSection);
-    
+
     return menuDiv;
 };
 
