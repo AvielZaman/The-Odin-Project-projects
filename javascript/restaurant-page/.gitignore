@@ -142,6 +142,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
 
-contact.html
-home.html
-menu.html
+pages/contact.html
+pages/home.html
+pages/menu.html
