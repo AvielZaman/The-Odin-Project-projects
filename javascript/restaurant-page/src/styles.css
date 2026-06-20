@@ -3,6 +3,7 @@
     --header-bgn: rgb(241, 238, 238);
     --content_footer_bgn: rgb(235, 228, 228);
     --color-hovering: rgb(209, 170, 120);
+    --price-color: rgb(206, 123, 14);
 }
 
 * {
@@ -191,7 +192,7 @@ END OF HOME PAGE CSS
 .menu-section{
     display: grid;
     grid-template-columns:repeat(auto-fit, minmax(800px, 1fr));
-    row-gap: 150px;
+    row-gap: 100px;
     column-gap: 60px;
     padding: 50px;
 }
@@ -206,15 +207,29 @@ END OF HOME PAGE CSS
     font-weight: 200;
 }
 
-.items{
+.items,
+.item-description{
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 30px;
 }
 
 .item{
     display: flex;
     justify-content: space-between;
+}
+
+.item .price{
+    color: var(--price-color);
+    font-weight: bolder;
+}
+
+.item-description{
+    gap: 10px;
+}
+
+.item-description p{
+    color: var(--p-color);
 }
 
 
