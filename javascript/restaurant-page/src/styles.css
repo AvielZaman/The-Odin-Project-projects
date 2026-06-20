@@ -78,7 +78,9 @@ button:hover {
     gap: 50px;
 }
 
-/* HOME PAGE CSS */
+/* 
+HOME PAGE CSS
+ */
 
 .home-page .top-content {
     display: flex;
@@ -160,13 +162,68 @@ button:hover {
     background-image: url('./static/tiramisu.jpeg');
 }
 
-/* END OF HOME PAGE CSS */
+/* 
+END OF HOME PAGE CSS
+ */
 
 
 /* MENU PAGE CSS */
 
+/* headers section */
+.headers{
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
 
-/* END OF MENU PAGE CSS */
+.headers h3 {
+    font-size: 20px;
+    font-weight: bolder;
+    color: rgb(216, 155, 95);
+}
+
+.headers h1 {
+    font-weight: 100;
+}
+
+/* menu section */
+.menu-section{
+    display: grid;
+    grid-template-columns:repeat(auto-fit, minmax(800px, 1fr));
+    row-gap: 150px;
+    column-gap: 60px;
+    padding: 50px;
+}
+
+.category{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.category h2{
+    font-weight: 200;
+}
+
+.items{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item{
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* 
+END OF MENU PAGE CSS 
+*/
+
+
+
 
 /* footer section */
 
