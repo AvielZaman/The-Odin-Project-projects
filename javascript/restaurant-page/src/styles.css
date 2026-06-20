@@ -13,7 +13,7 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Georgia, 'Times New Roman', serif;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -79,6 +79,8 @@ button:hover {
     gap: 50px;
 }
 
+/* ---------------- */
+
 /* 
 HOME PAGE CSS
  */
@@ -132,9 +134,9 @@ HOME PAGE CSS
 .home-page .specialties {
     display: flex;
     flex: 1 1 0;
-    justify-content: space-between; 
-    padding: 0 60px;              
-    gap: 40px;      
+    justify-content: space-between;
+    padding: 0 60px;
+    gap: 40px;
 }
 
 .home-page .special {
@@ -167,68 +169,71 @@ HOME PAGE CSS
 END OF HOME PAGE CSS
  */
 
+/* ---------------- */
 
-/* MENU PAGE CSS */
+/* 
+MENU PAGE CS
+ */
 
 /* headers section */
-.headers{
-   display: flex;
+.menu-page .headers {
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 30px;
 }
 
-.headers h3 {
+.menu-page .headers h3 {
     font-size: 20px;
     font-weight: bolder;
     color: rgb(216, 155, 95);
 }
 
-.headers h1 {
+.menu-page .headers h1 {
     font-weight: 100;
 }
 
 /* menu section */
-.menu-section{
+.menu-page .menu-section {
     display: grid;
-    grid-template-columns:repeat(auto-fit, minmax(800px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(800px, 1fr));
     row-gap: 100px;
     column-gap: 60px;
     padding: 50px;
 }
 
-.category{
+.menu-page .category {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.category h2{
+.menu-page .category h2 {
     font-weight: 200;
 }
 
-.items,
-.item-description{
+.menu-page .items,
+.menu-page .item-description {
     display: flex;
     flex-direction: column;
     gap: 30px;
 }
 
-.item{
+.menu-page .item {
     display: flex;
     justify-content: space-between;
 }
 
-.item .price{
+.menu-page .item .price {
     color: var(--price-color);
     font-weight: bolder;
 }
 
-.item-description{
+.menu-page .item-description {
     gap: 10px;
 }
 
-.item-description p{
+.menu-page .item-description p {
     color: var(--p-color);
 }
 
@@ -237,8 +242,137 @@ END OF HOME PAGE CSS
 END OF MENU PAGE CSS 
 */
 
+/* ---------------- */
 
 
+/* 
+CONTACT PAGE CSS
+*/
+
+/* headers section */
+.contact-page .headers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact-page .headers h3 {
+    font-size: 20px;
+    font-weight: bolder;
+    color: rgb(216, 155, 95);
+    letter-spacing: 1px;
+}
+
+.contact-page .headers h1 {
+    font-weight: 100;
+}
+
+.contact-page .container {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 50px;
+}
+
+.contact-page .form-side {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    ;
+}
+
+.contact-page fieldset {
+    border: none;
+}
+
+.contact-page legend {
+    font-size: 20px;
+}
+
+.contact-page .inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-page input {
+    height: 40px;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #d8d2c4;
+    outline: none;
+}
+
+
+.contact-page textarea,
+.contact-page #message {
+    height: 100px;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 4px;
+    border: 1px solid #d8d2c4;
+    outline: none;
+}
+
+.contact-page .btn {
+    padding: 14px 24px;
+    background-color: rgb(167, 85, 31);
+    width: 20%;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 15px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.contact-page .info-side {
+    width: 45%;
+}
+
+.contact-page .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-page .contact h3 {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.contact-page .details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-page .details p {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.contact-page .location-img {
+    width: 90%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-image: url("./static/location.jpeg");
+}
+
+/* 
+END OF CONTACT PAGE CSS
+*/
+
+/* ------------------ */
 
 /* footer section */
 
