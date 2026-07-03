@@ -22,32 +22,8 @@
                 </ul>
                 <h3> PROJECTS </h3>
                 <ul id="projects-items">
-                    <li><button class="project-btn">
-                            <div class="btn-left">
-                                <div class="circle circle-default"></div>
-                                Default
-                            </div>
-                            <span class="amount">0</span>
-                        </button>
-                    </li>
-                    <li><button class="project-btn">
-                            <div class="btn-left">
-                                <div class="circle circle-work"></div>
-                                Work
-                            </div>
-                            <span class="amount">0</span>
-                        </button>
-                    </li>
-                    <li><button class="project-btn">
-                            <div class="btn-left">
-                                <div class="circle circle-personal"></div>
-                                Personal
-                            </div>
-                            <span class="amount">0</span>
-                        </button>
-                    </li>
+                    <!-- filled dynamically -->
                 </ul>
-
                 <button id="add-project"> Add project </button>
             </div>
         </div>
@@ -56,18 +32,33 @@
             <div class="header">
                 <div class="top-header"> All tasks</div>
                 <div class="header-buttons">
-                    <button class="header-btn"> Filter </button>
-                    <button class="header-btn"> Sort </button>
-                    <button class="header-btn" command="show-modal" commandfor="add-task-dialog"> Add task </button>
-                </div>
-            </div>
-            <hr>
+                    <div class="filter-wrapper">
+                        <button class="header-btn" id="filter-btn"> Filter </button>
+                        <ul id="filter-menu" class="dropdown-menu hidden">
+                            <li data-filter-type="priority" data-filter-value="high">High priority</li>
+                            <li data-filter-type="priority" data-filter-value="medium">Medium priority</li>
+                            <li data-filter-type="priority" data-filter-value="low">Low priority</li>
+                            <li data-filter-type="status" data-filter-value="active">Active</li>
+                            <li data-filter-type="status" data-filter-value="completed">Completed</li>
+                            <li data-filter-type="overdue" data-filter-value="true">Overdue</li>
+                            <li data-filter-type="clear" data-filter-value="">Clear filter</li>
+                        </ul>
+                    </div>
 
-            <div class="tabs">
-                <button id="tabs-all"> All </button>
-                <button id="tabs-active"> Active </button>
-                <button id="tabs-completed"> Completed </button>
-                <button id="tabs-high"> High priority </button>
+                    <div class="sort-wrapper">
+                        <button class="header-btn" id="sort-btn"> Sort </button>
+                        <ul id="sort-menu" class="dropdown-menu hidden">
+                            <li data-sort="date">Due date</li>
+                            <li data-sort="priority">Priority</li>
+                            <li data-sort="title">Title (A-Z)</li>
+                            <li data-sort="">Clear sort</li>
+                        </ul>
+                    </div>
+
+                    <button class="header-btn" command="show-modal" commandfor="add-task-dialog" id="add-task-btn">
+                        Add task
+                    </button>
+                </div>
             </div>
             <hr>
 
@@ -78,23 +69,24 @@
                         <hr>
                         <div class="input-group">
                             <label for="title"> Title *</label>
-                            <input type="text" id="title" name="title" required placeholder="What needs to be done?"
-                                spellcheck="true">
+                            <input type="text" id="title" name="title" required
+                                placeholder="What needs to be done?" spellcheck="true">
                         </div>
 
                         <div class="input-group">
                             <label for="desc"> Description </label>
-                            <textarea id="desc" name="desc" placeholder="Add details..." spellcheck="true"></textarea>
+                            <textarea id="desc" name="desc" placeholder="Add details..."
+                                spellcheck="true"></textarea>
                         </div>
 
                         <div class="input-row">
                             <div class="input-group">
                                 <label for="due-date">Due Date</label>
-                                <input type="date" id="due-date" name="due-date" placeholder="Pick a date">
+                                <input type="date" id="due-date" name="due-date">
                             </div>
                             <div class="input-group">
                                 <label for="project">Project</label>
-                                <input type="text" id="project" name="project" value="Default">
+                                <select id="project" name="project"></select>
                             </div>
                         </div>
 
@@ -102,7 +94,8 @@
                             <label>Priority</label>
                             <div class="priority-group">
                                 <button type="button" class="priority-btn" data-value="high">High</button>
-                                <button type="button" class="priority-btn active" data-value="medium">Medium</button>
+                                <button type="button" class="priority-btn active"
+                                    data-value="medium">Medium</button>
                                 <button type="button" class="priority-btn" data-value="low">Low</button>
                             </div>
                         </div>
@@ -118,8 +111,8 @@
 
             <div class="todos-section">
                 <div class="view-todos">
-                    <h3 class="group-heading"> Today </h3>
-                    <!-- todos are added dynamically here -->
+                    <h3 class="group-heading"> All tasks </h3>
+                    <!-- todos added dynamically -->
                 </div>
             </div>
         </div>
@@ -163,13 +156,13 @@
                 <div class="input-group">
                     <label>Checklist</label>
                     <div class="checklist">
-                        <!-- filled dynamically by renderChecklist() -->
+                        <!-- filled dynamically -->
                     </div>
                     <hr>
                 </div>
 
                 <div class="form-actions">
-                    <button id="detail-cancel" type="button"> Cancel</button>
+                    <button id="detail-cancel" type="button">Cancel</button>
                     <button id="detail-save" type="button">Save changes</button>
                 </div>
             </div>

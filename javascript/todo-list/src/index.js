@@ -1,46 +1,53 @@
 import "./styles.css";
-import {openClosePanel, addTodo} from "./DOM_manipulate.js";
+import {
+    addTodo, populateProjectDropdown, setupFilterMenu, setupSortMenu,
+    renderTodos, loadTodos, addProjectToList, loadProjects,
+    updateProjectAmounts, updateViewAmounts, setupViews, setupProjectsClick,
+    getVisibleTodos
+} from "./DOM_manipulate.js";
 
+const todos = loadTodos();
 
-// run once on load — save/delete buttons close the panel
-document.getElementById('detail-save').addEventListener('click', () => {
-    document.getElementById('container').classList.remove('panel-open');
+loadProjects(todos);
+updateProjectAmounts(todos);
+updateViewAmounts(todos);
+renderTodos(getVisibleTodos(todos));
+addTodo(todos);
+addProjectToList(todos);
+setupViews(todos);
+setupProjectsClick(todos);
+
+document.getElementById("add-task-btn").addEventListener("click", populateProjectDropdown);
+
+setupFilterMenu((type, value) => {
+    const filtered = filterTodos(getVisibleTodos(todos), type, value);
+    renderTodos(filtered);
 });
-document.getElementById('detail-cancel').addEventListener('click', () => {
-    document.getElementById('container').classList.remove('panel-open');
+
+setupSortMenu((sortType) => {
+    const sorted = sortTodos(getVisibleTodos(todos), sortType);
+    renderTodos(sorted);
 });
 
-addTodo();
-openClosePanel();
-
-class Todo {
-    #title;
-    #desc;
-    #date;
-    #project;
-    #priority;
-
-    constructor(title, desc, date, project, priority) {
-        this.#title = title;
-        this.#desc = desc;
-        this.#date = date;
-        this.#project = project;
-        this.#priority = priority;
+function filterTodos(todos, type, value) {
+    if (!type) return todos;
+    if (type === "priority") return todos.filter(t => t.priority === value);
+    if (type === "status") return todos.filter(t => value === "completed" ? t.completed : !t.completed);
+    if (type === "overdue") {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        return todos.filter(t => t.date && new Date(t.date + "T00:00:00") < today && !t.completed);
     }
-
-    get title() { return this.#title; }
-    set title(newTitle) { this.#title = newTitle; }
-
-    get desc() { return this.#desc; }
-    set desc(newDesc) { this.#desc = newDesc; }
-
-    get date() { return this.#date; }
-    set date(newDate) { this.#date = newDate; }
-
-    get project() { return this.#project; }
-    set project(newProject) { this.#project = newProject; }
-
-    get priority() { return this.#priority; }
-    set priority(newPriority) { this.#priority = newPriority; }
+    return todos;
 }
 
+function sortTodos(todos, sortType) {
+    const copy = [...todos];
+    if (!sortType) return copy;
+    if (sortType === "date") return copy.sort((a, b) => new Date(a.date || "9999-12-31") - new Date(b.date || "9999-12-31"));
+    if (sortType === "priority") {
+        const order = { high: 0, medium: 1, low: 2 };
+        return copy.sort((a, b) => order[a.priority] - order[b.priority]);
+    }
+    if (sortType === "title") return copy.sort((a, b) => a.title.localeCompare(b.title));
+    return copy;
+}

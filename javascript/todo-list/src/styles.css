@@ -6,7 +6,7 @@
     --add-task-bgn: #a78bfa;
     --high-prior: #dc2626;
     --med-prior: #d97706;
-    --low-prior:  #059669;
+    --low-prior: #059669;
 }
 
 * {
@@ -72,13 +72,23 @@ hr {
     list-style-type: none;
 }
 
-#views-items li,
-#projects-items li {
+#views-items li {
     width: 100%;
 }
 
+#projects-items li {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+#projects-items li .project-btn {
+    flex: 1;
+}
+
 #views-items button,
-#projects-items button {
+#projects-items .project-btn {
     all: unset;
     display: flex;
     justify-content: space-between;
@@ -104,22 +114,39 @@ hr {
     flex-shrink: 0;
 }
 
-.circle-default {
-    background-color: #a78bfa;
-}
-
-.circle-work {
-    background-color: #34d399;
-}
-
-.circle-personal {
-    background-color: #f87171;
-}
-
 #views-items button:hover,
-#projects-items button:hover,
+#projects-items .project-btn:hover,
 #add-project:hover {
     background-color: rgba(0, 0, 0, 0.05);
+}
+
+#views-items button.active,
+#projects-items .project-btn.active {
+    background-color: rgba(167, 139, 250, 0.15);
+    color: var(--btn-bgn);
+    font-weight: 600;
+}
+
+.remove-project-btn {
+    all: unset;
+    cursor: pointer;
+    color: var(--heading-color);
+    font-size: 16px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    position: absolute;
+    right: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+#projects-items li:hover .remove-project-btn {
+    opacity: 1;
+}
+
+/* push the amount bubble left only while hovering, so it doesn't overlap the X */
+#projects-items li:hover .amount {
+    margin-right: 22px;
 }
 
 .amount {
@@ -132,6 +159,19 @@ hr {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: margin-right 0.15s ease;
+}
+
+.delete-todo-btn {
+    all: unset;
+    cursor: pointer;
+    color: var(--heading-color);
+    font-size: 16px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
 }
 
 #add-project {
@@ -167,6 +207,7 @@ hr {
     display: flex;
     justify-content: space-between;
     gap: 30px;
+    align-items: center;
 }
 
 .header-buttons button {
@@ -182,32 +223,50 @@ hr {
     background-color: rgb(172, 172, 172);
 }
 
-.header-btn:nth-child(3) {
+#add-task-btn {
     background-color: var(--add-task-bgn);
     color: white;
 }
 
-/* TABS */
-.tabs {
-    display: flex;
-    justify-content: flex-start;
-    gap: 30px;
-    padding: 8px 0 8px 15px;
+/* FILTER & SORT DROPDOWN */
+.filter-wrapper,
+.sort-wrapper {
+    position: relative;
+    display: inline-block;
 }
 
-.tabs button {
-    all: unset;
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: white;
+    border: 1.5px solid var(--hr-bgn);
+    border-radius: 10px;
+    list-style: none;
+    padding: 6px;
+    margin: 0;
+    min-width: 170px;
+    box-shadow: 0 8px 24px rgba(20, 10, 4, 0.15);
+    z-index: 20;
+}
+
+.dropdown-menu.hidden {
+    display: none;
+}
+
+.dropdown-menu li {
+    padding: 8px 12px;
     cursor: pointer;
-    padding: 8px 10px;
-    border: 1px solid var(--hr-bgn);
-    border-radius: 20px;
-    font-size: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-transform: capitalize;
 }
 
-.tabs button:focus,
-.tabs button:hover {
+.dropdown-menu li:hover {
     background-color: var(--add-task-bgn);
+    color: white;
 }
+
 
 /* TODOS */
 .todos-section {
@@ -236,10 +295,31 @@ hr {
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.15s;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.view-todos-item:hover {
-    background-color: rgba(0, 0, 0, 0.04);
+.delete-todo-btn {
+    all: unset;
+    cursor: pointer;
+    color: var(--heading-color);
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+}
+
+.view-todos-item:hover .delete-todo-btn {
+    opacity: 1;
+}
+
+.delete-todo-btn:hover {
+    background-color: #fee2e2;
+    color: #f87171;
 }
 
 .radio {
@@ -276,7 +356,7 @@ hr {
     color: var(--heading-color);
 }
 
-.bottom p{
+.bottom p {
     text-transform: capitalize;
 }
 
@@ -355,7 +435,8 @@ hr {
 }
 
 .input-group input[type="text"],
-.input-group input[type="date"] {
+.input-group input[type="date"],
+.input-group select {
     padding: 10px 14px;
     border: 1.5px solid #ddd;
     border-radius: 7px;
@@ -378,7 +459,8 @@ hr {
 }
 
 .input-group input:focus,
-.input-group textarea:focus {
+.input-group textarea:focus,
+.input-group select:focus {
     border-color: var(--add-task-bgn);
     box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
 }
@@ -413,12 +495,6 @@ hr {
     background: #fff8ee;
 }
 
-.priority-btn.active-high {
-    border-color: #dc2626;
-    color: #dc2626;
-    background: #fee2e2;
-}
-
 .priority-btn:nth-child(1):focus,
 .priority-btn:nth-child(1):hover {
     border-color: var(--high-prior);
@@ -444,7 +520,8 @@ hr {
     margin-top: 8px;
 }
 
-#cancel {
+#cancel,
+#detail-cancel {
     background: white;
     color: #333;
     border: 1.5px solid #ddd;
@@ -456,11 +533,13 @@ hr {
     font-family: inherit;
 }
 
-#cancel:hover {
+#cancel:hover,
+#detail-cancel:hover {
     background: #f5f5f5;
 }
 
-#submits {
+#submits,
+#detail-save {
     background-color: var(--add-task-bgn);
     color: white;
     border: none;
@@ -472,7 +551,8 @@ hr {
     font-family: inherit;
 }
 
-#submits:hover {
+#submits:hover,
+#detail-save:hover {
     background: var(--btn-bgn);
 }
 
@@ -553,20 +633,4 @@ hr {
 
 #detail-delete:hover {
     background: #fee2e2;
-}
-
-#detail-save {
-    background: var(--add-task-bgn);
-    color: white;
-    border: none;
-    border-radius: 7px;
-    padding: 11px 24px;
-    cursor: pointer;
-    font-weight: 700;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-#detail-save:hover {
-    background: var(--btn-bgn);
 }
