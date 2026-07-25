@@ -6,6 +6,10 @@ Focuses on **project organization, state management, and local storage persisten
 
 ---
 
+
+
+![Screenshot](image.png)
+
 ## 📌 Features
 
 * ✅ Create, edit, and delete tasks
