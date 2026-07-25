@@ -4,6 +4,8 @@ A browser drawing app built using **JavaScript and CSS Grid**.
 
 ---
 
+![Screenshot](image.png)
+
 ## 📌 Features
 
 * 🖱️ Draw by hovering over grid cells
