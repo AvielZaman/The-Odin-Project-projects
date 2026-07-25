@@ -20,6 +20,8 @@ A Tic Tac Toe game built using **JavaScript modules and factory functions**.
 
 ---
 
+![Screenshot](image.png)
+
 ## 🚀 Getting Started
 
 ```bash
