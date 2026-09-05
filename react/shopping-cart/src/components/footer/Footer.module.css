@@ -1,0 +1,70 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.container h4 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.brand,
+.links,
+.contact {
+    display: flex;
+    flex-direction: column;
+}
+
+.link {
+    text-decoration: none;
+    composes: textColor from "../../colors.module.css";
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.text {
+    composes: textColor from "../../colors.module.css";
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgb(250, 205, 213);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mailIcon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.divider {
+    max-width: 1600px;
+    margin: 24px auto;
+}
+
+.credits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px 24px;
+}

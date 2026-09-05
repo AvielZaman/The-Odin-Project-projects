@@ -1,0 +1,63 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.leftSide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bloomIcon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.cartLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cartIcon {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.numberOfItems {
+  position: absolute;
+  top: -10px;
+  right: -25px;
+  composes: btns-numCart from "../../colors.module.css";
+  border-radius: 50%;
+  color: white;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 50px;
+  font-size: 30px;
+}
+
+.links a {
+  text-decoration: none;
+  color: inherit;
+}
