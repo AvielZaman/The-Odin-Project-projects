@@ -1,10 +1,15 @@
+.navbar {
+    background-color: white;
+    padding: 20px 0;
+}
+
 .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
 }
 
 .leftSide {
@@ -49,15 +54,20 @@
 }
 
 .links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 50px;
-  font-size: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .links a {
-  text-decoration: none;
-  color: inherit;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: 10px 16px;
 }
