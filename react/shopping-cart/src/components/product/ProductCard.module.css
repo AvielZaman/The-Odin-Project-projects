@@ -1,0 +1,56 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.circle {
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.details {}
+
+.productName {
+    text-transform: capitalize;
+}
+
+.price {
+    composes: textColor from "../../colors.module.css";
+}
+
+.buttons {
+
+}
+
+.plusMinusContainer{
+
+}
+
+.changeQty{
+
+}
+
+.quantity{
+
+}
+
+.addBtn {
+    composes: textColor from "../../colors.module.css";
+
+}
