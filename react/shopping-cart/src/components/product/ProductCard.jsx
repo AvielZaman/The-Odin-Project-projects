@@ -22,11 +22,11 @@ function ProductCard({ product }) {
 
     return (
         <div className={styles.card}>
-            <img className={styles.icon} src={product.image} alt="product photo" />
+            <img className={styles.image} src={product.image} alt="product photo" />
 
             <div className={styles.details}>
                 <h2 className={styles.productName}>{product.title}</h2>
-                <p className={styles.price}>{product.price}</p>
+                <p className={styles.price}>${product.price}</p>
             </div>
 
             <div className={styles.buttons}>
@@ -35,7 +35,10 @@ function ProductCard({ product }) {
                     <div className={styles.quantity}>{quantity}</div>
                     <button className={styles.changeQty} onClick={incrementQty}>+</button>
                 </div>
-                <button className={styles.addBtn} onClick={handleAdd}>Add to Cart</button>
+                <button className={styles.addBtn} onClick={handleAdd}>
+                    <img className={styles.cartImg} src="src/assets/whiteCart.png"/>
+                    Add
+                    </button>
             </div>
         </div>
     );
