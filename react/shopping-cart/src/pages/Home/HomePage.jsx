@@ -14,7 +14,9 @@ function HomePage() {
                     <p className={styles.text}>Cozy, colorful everyday finds - picked with care. Take
                         a look around.
                     </p>
-                    <button className={styles.btn}><Link to="/shop">Shop now!</Link></button>
+                    <button className={styles.btn}>
+                        <Link to="/shop" className={styles.btnLink}>Shop now!</Link>
+                    </button>
                 </div>
 
                 <div className={styles.imgCircle}>
@@ -26,12 +28,12 @@ function HomePage() {
 
             <h2>Shop by category</h2>
             <div className={styles.categories}>
-                {categories.map((category)=>(
+                {categories.map((category) => (
                     <Category
-                    key={category.name}
-                    name = {category.name}
-                    description = {category.description}
-                    background={category.background}
+                        key={category.name}
+                        name={category.name}
+                        description={category.description}
+                        background={category.background}
                     />
                 ))}
             </div>

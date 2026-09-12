@@ -2,10 +2,35 @@
     background-color: rgb(224, 27, 27);
 }
 
-.textColor{
-    color:rgb(163, 135, 102);
+.textColor {
+    color: rgb(163, 135, 102);
 }
 
-.circleColor{
-    background-color: lightpink;
+.linkReset {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.pageContainer {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding-left: 60px;
+    padding-right: 60px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .pageContainer {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .pageContainer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 }

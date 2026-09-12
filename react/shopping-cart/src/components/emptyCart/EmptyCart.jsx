@@ -13,7 +13,9 @@ function EmptyCart() {
                 Go find something you like!
             </p>
 
-            <button className={styles.btn}><Link to="/shop">Start shopping</Link></button>
+            <button className={styles.btn}>
+                <Link to="/shop" className={styles.btnLink}>Start shopping</Link>
+            </button>
         </div>
     );
 }

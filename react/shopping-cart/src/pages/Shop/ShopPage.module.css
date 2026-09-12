@@ -1,5 +1,5 @@
 .headers {
-    padding-left: 135px;
+    composes: pageContainer from "../../colors.module.css";
     line-height: 1.5;
     padding-top: 30px;
 }
@@ -27,7 +27,6 @@
     border-radius: 10px;
     background-color: white;
     color: #333;
-    cursor: pointer;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -41,13 +40,29 @@
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
-.categoryOption {
-    text-transform: capitalize;
-}
-
 .cardsContainer {
+    composes: pageContainer from "../../colors.module.css";
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
-    padding: 20px 130px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+@media (max-width: 1100px) {
+    .cardsContainer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .cardsContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .cardsContainer {
+        grid-template-columns: 1fr;
+    }
 }

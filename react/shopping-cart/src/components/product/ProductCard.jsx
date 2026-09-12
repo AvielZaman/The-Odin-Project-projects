@@ -1,6 +1,5 @@
 import styles from './ProductCard.module.css'
 import { useCart } from "../../context/CartContext";
-import fetchProductById from '../../utils/fakeStoreApi';
 import { useState } from 'react';
 
 

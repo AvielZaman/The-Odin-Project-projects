@@ -1,56 +1,60 @@
 .navbar {
     background-color: white;
     padding: 20px 0;
+    position: relative;
 }
 
 .container {
+    composes: pageContainer from "../../colors.module.css";
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
 }
 
-.leftSide {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.menuToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: 8px;
 }
 
-.bloomIcon {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
+.bar {
+    width: 24px;
+    height: 2px;
+    background-color: rgb(163, 135, 102);
+    border-radius: 2px;
 }
 
 .cartLink {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .cartIcon {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
 }
 
 .numberOfItems {
-  position: absolute;
-  top: -10px;
-  right: -25px;
-  composes: btns-numCart from "../../colors.module.css";
-  border-radius: 50%;
-  color: white;
-  width: 23px;
-  height: 23px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 15px;
-  font-weight: 600;
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    composes: btns-numCart from "../../colors.module.css";
+    border-radius: 50%;
+    color: white;
+    width: 23px;
+    height: 23px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .links {
@@ -60,7 +64,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
 }
 
@@ -70,4 +74,39 @@
     text-decoration: none;
     color: inherit;
     padding: 10px 16px;
+}
+
+@media (max-width: 768px) {
+    .menuToggle {
+        display: flex;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease-in-out;
+        z-index: 20;
+    }
+
+    .navOpen {
+        max-height: 300px;
+    }
+
+    .links {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 30px 24px;
+        gap: 0;
+    }
+
+    .links a {
+        width: 100%;
+        padding: 12px 0;
+    }
 }

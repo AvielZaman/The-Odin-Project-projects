@@ -1,9 +1,23 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const CartContext = createContext();
+const STORAGE_KEY = "bloom-cart";
+
+function loadInitialCart() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+    } catch {
+        return [];
+    }
+}
 
 export function CartProvider({ children }) {
-    const [cartItems, setCartItems] = useState([]); // [{ id, name, price, quantity }]
+    const [cartItems, setCartItems] = useState(loadInitialCart); // [{ id, name, price, image, quantity }]
+
+    useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
+    }, [cartItems]);
 
     const numOfItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 

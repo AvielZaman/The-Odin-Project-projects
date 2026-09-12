@@ -1,31 +1,29 @@
-.cartHeader,
-.description {
-    padding-left: 135px;
+.cartHeader {
+    composes: pageContainer from "../../colors.module.css";
+    font-size: 35px;
+    margin: 0;
+    padding-top: 30px;
     line-height: 1.5;
+}
+
+.container {
+    composes: pageContainer from "../../colors.module.css";
 }
 
 .description {
     composes: textColor from "../../colors.module.css";
     font-size: 18px;
     margin: 0;
-}
-
-.cartHeader {
-    font-size: 35px;
-    margin: 0;
-    padding-top: 30px;
+    line-height: 1.5;
 }
 
 .cardsContainer {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    justify-content: center;
     gap: 15px;
     max-width: 700px;
-    margin: 20px auto 0;
-    padding: 0 20px;
-    box-sizing: border-box;
+    margin-top: 20px;
 }
 
 .totalRow {
@@ -38,7 +36,6 @@
     font-size: 18px;
     border-radius: 20px;
     padding: 20px 30px;
-    max-width: 665px;
-    margin: 5px auto 0;
-    box-sizing: border-box;
+    max-width: 700px;
+    margin-top: 5px;
 }
