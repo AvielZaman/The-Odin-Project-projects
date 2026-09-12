@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import styles from './Navbar.module.css'
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import { useCart } from "../../context/CartContext";
 import Logo from "../logo/Logo";
 
@@ -10,6 +10,10 @@ function Navbar() {
 
     function closeMenu() {
         setIsMenuOpen(false);
+    }
+
+    function getLinkClass({ isActive }) {
+        return isActive ? styles.navLinkActive : undefined;
     }
 
     return (
@@ -31,17 +35,27 @@ function Navbar() {
                 <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.links}>
                         <li>
-                            <Link to="/" onClick={closeMenu}>Home</Link>
+                            <NavLink to="/" end className={getLinkClass} onClick={closeMenu}>
+                                Home
+                            </NavLink>
                         </li>
                         <li>
-                            <Link to="/shop" onClick={closeMenu}>Shop</Link>
+                            <NavLink to="/shop" className={getLinkClass} onClick={closeMenu}>
+                                Shop
+                            </NavLink>
                         </li>
                         <li>
-                            <Link to="/cart" className={styles.cartLink} onClick={closeMenu}>
+                            <NavLink
+                                to="/cart"
+                                className={({ isActive }) =>
+                                    `${styles.cartLink} ${isActive ? styles.navLinkActive : ''}`
+                                }
+                                onClick={closeMenu}
+                            >
                                 <img src="src/assets/cart.png" alt="cart" className={styles.cartIcon} />
                                 Cart
                                 <span className={styles.numberOfItems}>{numOfItems}</span>
-                            </Link>
+                            </NavLink>
                         </li>
                     </ul>
                 </nav>

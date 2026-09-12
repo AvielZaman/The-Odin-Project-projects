@@ -43,8 +43,8 @@
 
 .numberOfItems {
     position: absolute;
-    top: -5px;
-    right: -10px;
+    top: -10px;
+    right: -15px;
     composes: btns-numCart from "../../colors.module.css";
     border-radius: 50%;
     color: white;
@@ -74,6 +74,13 @@
     text-decoration: none;
     color: inherit;
     padding: 10px 16px;
+    border-radius: 30px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navLinkActive {
+    background-color: #EDE9FE;
+    color: #7C3AED;
 }
 
 @media (max-width: 768px) {
@@ -107,6 +114,6 @@
 
     .links a {
         width: 100%;
-        padding: 12px 0;
+        padding: 12px 16px;
     }
 }
