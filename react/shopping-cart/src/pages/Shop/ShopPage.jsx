@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import ProductCard from '../../components/product/ProductCard';
 import styles from './ShopPage.module.css';
-import { categories } from '../../components/category/Category.jsx';
 
 function ShopPage() {
     const [products, setProducts] = useState([]);

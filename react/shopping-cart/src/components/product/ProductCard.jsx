@@ -9,7 +9,7 @@ function ProductCard({ product }) {
     const [quantity, setQuantity] = useState(0);
 
     function handleAdd() {
-        addToCart({ id: product.id, name: product.title, price: product.price, quantity });
+        addToCart({ id: product.id, name: product.title, price: product.price, image: product.image, quantity });
     }
 
     function decrementQty() {
@@ -36,9 +36,9 @@ function ProductCard({ product }) {
                     <button className={styles.changeQty} onClick={incrementQty}>+</button>
                 </div>
                 <button className={styles.addBtn} onClick={handleAdd}>
-                    <img className={styles.cartImg} src="src/assets/whiteCart.png"/>
+                    <img className={styles.cartImg} src="src/assets/whiteCart.png" />
                     Add
-                    </button>
+                </button>
             </div>
         </div>
     );

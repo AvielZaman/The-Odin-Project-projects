@@ -1,0 +1,104 @@
+.card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    border-radius: 36px;
+    padding: 24px 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    width: 100%;
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.details {
+    flex: 1;
+    min-width: 0;
+}
+
+.name {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.unitPrice {
+    font-size: 14px;
+    color: #9CA3AF;
+    margin: 2px 0 0;
+}
+
+.plusMinusContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 30px;
+    padding: 8px 14px;
+    background-color: rgb(253, 242, 242);
+}
+
+.changeQty {
+    border: none;
+    background: none;
+    color: rgb(224, 27, 27);
+    font-weight: 600;
+    font-size: 16px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.changeQty:focus-visible {
+    outline: 2px solid rgb(224, 27, 27);
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+.changeQty:hover {
+    border-radius: 50%;
+    background-color: rgba(224, 27, 27, 0.1);
+}
+
+.quantity {
+    font-weight: 600;
+    min-width: 12px;
+    text-align: center;
+}
+
+.lineTotal {
+    font-weight: 700;
+    color: rgb(224, 27, 27);
+    font-size: 16px;
+    width: 70px;
+    text-align: right;
+    margin: 0;
+}
+
+.deleteBtn {
+    border: none;
+    background-color: rgb(253, 242, 242);
+    color: rgb(224, 27, 27);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.deleteBtn:focus-visible {
+    outline: 2px solid rgb(224, 27, 27);
+    outline-offset: 2px;
+}
+
+.deleteBtn:hover {
+    background-color: rgba(224, 27, 27, 0.15);
+}
