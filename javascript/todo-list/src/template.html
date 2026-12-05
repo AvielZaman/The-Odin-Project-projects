@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Todo list </title>
+</head>
+
+<body>
+    <div class="container" id="container">
+        <div class="sidebar-heading">
+            <h2> Doable </h2>
+            <hr>
+
+            <div class="views-projects">
+                <h3> VIEWS </h3>
+                <ul id="views-items">
+                    <li> <button class="view-btn"> Today <span class="amount"> 0 </span> </button> </li>
+                    <li> <button class="view-btn"> All tasks <span class="amount"> 0 </span> </button> </li>
+                    <li> <button class="view-btn"> Upcoming </button> </li>
+                </ul>
+                <h3> PROJECTS </h3>
+                <ul id="projects-items">
+                    <!-- filled dynamically -->
+                </ul>
+                <button id="add-project"> Add project </button>
+            </div>
+        </div>
+
+        <div class="header-content">
+            <div class="header">
+                <div class="top-header"> All tasks</div>
+                <div class="header-buttons">
+                    <div class="filter-wrapper">
+                        <button class="header-btn" id="filter-btn"> Filter </button>
+                        <ul id="filter-menu" class="dropdown-menu hidden">
+                            <li data-filter-type="priority" data-filter-value="high">High priority</li>
+                            <li data-filter-type="priority" data-filter-value="medium">Medium priority</li>
+                            <li data-filter-type="priority" data-filter-value="low">Low priority</li>
+                            <li data-filter-type="status" data-filter-value="active">Active</li>
+                            <li data-filter-type="status" data-filter-value="completed">Completed</li>
+                            <li data-filter-type="overdue" data-filter-value="true">Overdue</li>
+                            <li data-filter-type="clear" data-filter-value="">Clear filter</li>
+                        </ul>
+                    </div>
+
+                    <div class="sort-wrapper">
+                        <button class="header-btn" id="sort-btn"> Sort </button>
+                        <ul id="sort-menu" class="dropdown-menu hidden">
+                            <li data-sort="date">Due date</li>
+                            <li data-sort="priority">Priority</li>
+                            <li data-sort="title">Title (A-Z)</li>
+                            <li data-sort="">Clear sort</li>
+                        </ul>
+                    </div>
+
+                    <button class="header-btn" command="show-modal" commandfor="add-task-dialog" id="add-task-btn">
+                        Add task
+                    </button>
+                </div>
+            </div>
+            <hr>
+
+            <dialog id="add-task-dialog">
+                <form class="add-task-form" action="">
+                    <fieldset>
+                        <legend> New Task </legend>
+                        <hr>
+                        <div class="input-group">
+                            <label for="title"> Title *</label>
+                            <input type="text" id="title" name="title" required
+                                placeholder="What needs to be done?" spellcheck="true">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="desc"> Description </label>
+                            <textarea id="desc" name="desc" placeholder="Add details..."
+                                spellcheck="true"></textarea>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="due-date">Due Date</label>
+                                <input type="date" id="due-date" name="due-date">
+                            </div>
+                            <div class="input-group">
+                                <label for="project">Project</label>
+                                <select id="project" name="project"></select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <div class="priority-group">
+                                <button type="button" class="priority-btn" data-value="high">High</button>
+                                <button type="button" class="priority-btn active"
+                                    data-value="medium">Medium</button>
+                                <button type="button" class="priority-btn" data-value="low">Low</button>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="cancel" commandfor="add-task-dialog" command="close"
+                                type="button">Cancel</button>
+                            <button id="submits" type="submit">Add task</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </dialog>
+
+            <div class="todos-section">
+                <div class="view-todos">
+                    <h3 class="group-heading"> All tasks </h3>
+                    <!-- todos added dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- DETAIL SIDE PANEL -->
+        <div class="detail-panel" id="detail-panel">
+            <div class="detail-panel-inner">
+                <p class="detail-panel-label">Task detail</p>
+                <hr>
+
+                <div class="input-group">
+                    <label for="detail-title">Title *</label>
+                    <input type="text" id="detail-title" name="title" spellcheck="true">
+                </div>
+
+                <div class="input-group">
+                    <label for="detail-desc">Description</label>
+                    <textarea id="detail-desc" name="desc" spellcheck="true"></textarea>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="detail-due-date">Due Date</label>
+                        <input type="date" id="detail-due-date" name="due-date">
+                    </div>
+                    <div class="input-group">
+                        <label for="detail-project">Project</label>
+                        <input type="text" id="detail-project" name="project">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Priority</label>
+                    <div class="priority-group">
+                        <button type="button" class="priority-btn" data-value="high">High</button>
+                        <button type="button" class="priority-btn" data-value="medium">Medium</button>
+                        <button type="button" class="priority-btn" data-value="low">Low</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Checklist</label>
+                    <div class="checklist">
+                        <!-- filled dynamically -->
+                    </div>
+                    <hr>
+                </div>
+
+                <div class="form-actions">
+                    <button id="detail-cancel" type="button">Cancel</button>
+                    <button id="detail-save" type="button">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
