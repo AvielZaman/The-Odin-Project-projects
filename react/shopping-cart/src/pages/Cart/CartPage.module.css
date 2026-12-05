@@ -1,0 +1,41 @@
+.cartHeader {
+    composes: pageContainer from "../../colors.module.css";
+    font-size: 35px;
+    margin: 0;
+    padding-top: 30px;
+    line-height: 1.5;
+}
+
+.container {
+    composes: pageContainer from "../../colors.module.css";
+}
+
+.description {
+    composes: textColor from "../../colors.module.css";
+    font-size: 18px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.cardsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    max-width: 700px;
+    margin: 20px auto 0;
+}
+
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(253, 226, 228);
+    color: rgb(224, 27, 27);
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 20px;
+    padding: 20px 30px;
+    max-width: 700px;
+    margin: 5px auto 0;
+}

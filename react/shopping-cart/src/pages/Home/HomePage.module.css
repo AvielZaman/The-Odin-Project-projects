@@ -1,0 +1,106 @@
+.container {
+    composes: pageContainer from "../../colors.module.css";
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.heroAndImage {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.4;
+}
+
+.heroSpan {
+    color: rgb(224, 27, 27);
+}
+
+.text {
+    composes: textColor from "../../colors.module.css";
+}
+
+.btn {
+    composes: btns-numCart from "../../colors.module.css";
+    padding: 12px 20px;
+    transition: background-color 1s ease-in-out;
+    border-radius: 15px;
+    border: 1px solid rgb(224, 27, 27);
+}
+
+.btn:hover {
+    background-color: rgb(207, 86, 86);
+}
+
+.btnLink {
+    composes: linkReset from "../../colors.module.css";
+}
+
+.imgCircle {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(223, 191, 236);
+    flex-shrink: 0;
+}
+
+.innerCircle {
+    width: 100px;
+    height: 100px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.cartIcon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 900px) {
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .heroAndImage {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 500px) {
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .imgCircle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}

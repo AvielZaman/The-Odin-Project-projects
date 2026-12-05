@@ -1,0 +1,83 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 30px;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.details .productName {
+    font-size: 20px;
+}
+
+.price {
+    color: rgb(224, 27, 27);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.productName {
+    text-transform: capitalize;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.plusMinusContainer {
+    display: flex;
+    gap: 30px;
+    border-radius: 30px;
+    border: 1px solid rgb(163, 135, 102);
+    padding: 14px 10px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(245, 235, 236);
+}
+
+.changeQty {
+    border: none;
+    background: none;
+    color: rgb(224, 27, 27);
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.changeQty:hover {
+    border-radius: 50%;
+    background-color: rgb(193, 179, 199);
+}
+
+.quantity {
+    font-weight: 600;
+}
+
+.addBtn {
+    composes: btns-numCart from "../../colors.module.css";
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    border-radius: 30px;
+    text-align: center;
+    padding: 2px 20px;
+}
+
+.addBtn:hover {
+    background-color: rgb(185, 98, 98);
+}
+
+.cartImg {
+    margin-right: 5px;
+}

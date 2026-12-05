@@ -1,0 +1,93 @@
+.footer {
+    background-color: white;
+    padding-top: 40px;
+}
+
+.container {
+    composes: pageContainer from "../../colors.module.css";
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.container h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.brand,
+.links,
+.contact {
+    display: flex;
+    flex-direction: column;
+}
+
+.link {
+    text-decoration: none;
+    composes: textColor from "../../colors.module.css";
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+}
+
+.text {
+    composes: textColor from "../../colors.module.css";
+    margin-top: 0;
+    font-size: 14.5px;
+    max-width: 280px;
+}
+
+.circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgb(133, 103, 139);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.mailIcon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.divider {
+    max-width: 1600px;
+    margin: 24px auto;
+}
+
+.credits {
+    composes: pageContainer from "../../colors.module.css";
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+}
+
+.credits p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .credits {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}

@@ -1,0 +1,46 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.imgCircle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background-color: rgb(241, 236, 252);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.emoji {
+    font-size: 56px;
+}
+
+.heading {
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.description {
+    composes: textColor from "../../colors.module.css";
+    font-size: 16px;
+    margin: 0 0 24px;
+    max-width: 400px;
+}
+
+.btn {
+    composes: btns-numCart linkReset from "../../colors.module.css";
+    padding: 12px 24px;
+    border-radius: 15px;
+    border: 1px solid rgb(224, 27, 27);
+}
+
+.btn:hover {
+    background-color: rgb(207, 86, 86);
+}
