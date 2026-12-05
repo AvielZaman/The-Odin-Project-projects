@@ -1,0 +1,149 @@
+@font-face{
+    font-family: my-font;
+    src: url(fonts/Norsebold.otf);
+    font-weight: bold;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    display: flex;
+    height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.img-section{
+    width: 40%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.logo{
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-family: my-font;
+    font-size: 70px;
+    padding: 10px 0;
+}
+
+.logo-image{
+    height: 120px;
+    width: 90px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.form-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: rgb(234, 235, 236);
+    width: 60%;
+}
+
+.heading{
+    font-weight: bold;
+    font-size: 24px;
+    padding: 60px 40px;
+    height: auto;
+}
+
+.form{
+    background-color: white;
+    padding: 20px 0 30px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+legend{
+    padding-left: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    padding-left: 40px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 220px;
+    height: 30px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+input[type="password"]:user-invalid  {
+    border: 1px solid red;
+}
+
+input:focus {
+    border: 1px solid blue;
+    outline: none;
+    box-shadow: 0 2px 4px rgba(0,0,255,0.2);
+}
+
+.button {
+    padding: 30px 40px;
+}
+
+.btn {
+    border-radius: 6px;
+    background-color: #596D48;
+    color: white;
+    font-size: 15px;
+    padding: 12px 40px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.end{
+    padding-top: 20px;
+}
+
+.login{
+    color: #596D48;
+}
