@@ -1,0 +1,56 @@
+/*
+  Shared card/input/label/two-column styles now live once in
+  App.css (.form-card, .inputDiv, label, .two-col, .fields-group,
+  .form-divider) instead of being copy-pasted (and drifting) in
+  every component's own stylesheet.
+
+  This file only keeps what is genuinely specific to the
+  Work Experience section. (There's currently nothing left to add
+  here - it's kept so the existing
+  `import '../styles/experience.css'` doesn't need to change.)
+
+  Note: the old version of this file had
+  ".company-positio, .dates { display:flex; ... }" - a typo
+  ("positio" instead of "position") meant that rule never matched
+  the `.company-position` div in Experience.jsx at all, so Company
+  Name / Position Title were stacking vertically instead of side
+  by side. That's fixed by using the shared `.two-col` class now.
+*/
+
+.experience-summary {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.entry-summary {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.companyName {
+font-family: var(--font-heading);
+font-weight: 700;
+font-size: 25px;
+color: black;
+margin: 0;
+}
+
+.positionLine {
+margin: 0;
+color: var(--text-muted);
+font-size: 16px;
+}
+
+.name-date {
+font-size: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.name-date p {
+margin: 0;
+line-height: 0.2;
+}
