@@ -37,4 +37,3 @@ Each project lives in its own folder and keeps its original commit history, whic
 ## Other repositories
 
 - [Portfolio](https://github.com/AvielZaman/Portfolio)
-- [Recipes](https://github.com/AvielZaman/odin-recipes)
