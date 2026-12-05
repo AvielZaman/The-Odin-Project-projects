@@ -26,7 +26,15 @@ Each project lives in its own folder and keeps its original commit history, whic
 | Memory Card | [react/memory-card](react/memory-card) |
 | Shopping Cart | [react/shopping-cart](react/shopping-cart) |
 
+## HTML & CSS
+
+| Project | Folder |
+| --- | --- |
+| Admin Dashboard | [html-css/admin-dashboard](html-css/admin-dashboard) |
+| Landing Page | [html-css/landing-page](html-css/landing-page) |
+| Sign-up Form | [html-css/sign-up-form](html-css/sign-up-form) |
+
 ## Other repositories
 
 - [Portfolio](https://github.com/AvielZaman/Portfolio)
-- HTML & CSS projects: [Admin Dashboard](https://github.com/AvielZaman/ODP--Admin-Dashboard), [Sign-up Form](https://github.com/AvielZaman/ODP-SignUp-Form), [Landing Page](https://github.com/AvielZaman/odin-landing-page), [Recipes](https://github.com/AvielZaman/odin-recipes)
+- [Recipes](https://github.com/AvielZaman/odin-recipes)
