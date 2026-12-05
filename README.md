@@ -33,6 +33,7 @@ Each project lives in its own folder and keeps its original commit history, whic
 | Admin Dashboard | [html-css/admin-dashboard](html-css/admin-dashboard) |
 | Landing Page | [html-css/landing-page](html-css/landing-page) |
 | Sign-up Form | [html-css/sign-up-form](html-css/sign-up-form) |
+| Recipes | [html-css/recipes](html-css/recipes) |
 
 ## Other repositories
 
